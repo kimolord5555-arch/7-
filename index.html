@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الاستعلام عن النتيجة</title>
+  <style>
+    body {
+      font-family: 'Tahoma', 'Arial', sans-serif;
+      background-color: #e6f0fa;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 450px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 20px;
+      text-align: center;
+    }
+    h2 {
+      color: #0b3d91;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #0b3d91;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #07265e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #0b3d91;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #0b3d91;
+      color: white;
+    }
+    .total {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+    .note {
+      margin-top: 15px;
+      font-size: 12px;
+      color: gray;
+    }
+    .error {
+      margin-top: 10px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>الاستعلام عن النتيجة</h2>
+
+    <input type="number" id="seatNumber" placeholder="أدخل رقم الجلوس">
+    <button onclick="showResult()">عرض النتيجة</button>
+
+    <div id="output"></div>
+
+    <div class="note">
+      
+    </div>
+  </div>
+
+  <script>
+    function showResult() {
+      var seat = document.getElementById("seatNumber").value;
+      var output = document.getElementById("output");
+
+      if (seat == "126910") {
+        output.innerHTML = `
+          <h3>اسم الطالب: محمد أيمن حسين إبراهيم عزب</h3>
+          <table>
+            <tr>
+              <th>المادة</th>
+              <th>الدرجة</th>
+            </tr>
+            <tr>
+              <td>اللغة العربية</td>
+              <td>27</td>
+            </tr>
+            <tr>
+              <td>اللغة الإنجليزية</td>
+              <td>24</td>
+            </tr>
+            <tr>
+              <td>الرياضيات</td>
+              <td>26.5</td>
+            </tr>
+            <tr>
+              <td>العلوم</td>
+              <td>23</td>
+            </tr>
+            <tr>
+              <td>الدراسات</td>
+              <td>23</td>
+            </tr>
+          </table>
+          <div class="total">الإجمالي: 123.5 درجة</div>
+        `;
+      } else {
+        output.innerHTML = `<div class="error">رقم الجلوس غير صحيح</div>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
